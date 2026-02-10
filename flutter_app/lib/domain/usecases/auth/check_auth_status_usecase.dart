@@ -1,0 +1,1 @@
+// Check auth status usecase

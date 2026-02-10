@@ -1,0 +1,3 @@
+# Placeholder for model checkpoints during training
+# Incremental saves go here
+.gitkeep

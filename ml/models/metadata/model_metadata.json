@@ -1,0 +1,50 @@
+{
+  "model_name": "gigcredit_v1.0.0",
+  "model_version": "1.0.0",
+  "framework": "TensorFlow Lite",
+  "input_shape": [1, 30],
+  "output_shape": [1, 1],
+  "input_features": [
+    "avg_monthly_income",
+    "income_stability",
+    "income_trend",
+    "income_variance",
+    "active_gig_platforms",
+    "earnings_consistency",
+    "avg_monthly_spending",
+    "spending_volatility",
+    "discretionary_spending_ratio",
+    "bill_payment_regularity",
+    "loan_emi_burden",
+    "digital_payment_ratio",
+    "late_payment_count",
+    "bounce_check_count",
+    "avg_account_balance",
+    "min_balance_6m",
+    "overdraft_frequency",
+    "savings_rate",
+    "debt_to_income_ratio",
+    "emergency_fund_ratio",
+    "cash_flow_stability",
+    "days_active_per_month",
+    "avg_earnings_per_trip",
+    "peak_hours_ratio",
+    "weekend_earnings_ratio",
+    "platform_tenure_months",
+    "transaction_frequency",
+    "merchant_diversity",
+    "atm_withdrawal_frequency",
+    "upi_transaction_ratio"
+  ],
+  "output_range": [300, 900],
+  "preprocessing": {
+    "normalization": "standard_scaler",
+    "missing_values": "median_imputation"
+  },
+  "performance": {
+    "mae": 0,
+    "r2_score": 0,
+    "inference_time_ms": 50
+  },
+  "created_at": "2024-01-01T00:00:00Z"
+}

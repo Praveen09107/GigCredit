@@ -1,0 +1,1 @@
+// Share score request model

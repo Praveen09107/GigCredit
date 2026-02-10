@@ -1,0 +1,4 @@
+# Placeholder for production model files
+# This is the DEPLOYED model (gigcredit_v1.0.0.h5 and .tflite)
+# Copy to flutter_app/assets/ml_models/ when ready
+.gitkeep

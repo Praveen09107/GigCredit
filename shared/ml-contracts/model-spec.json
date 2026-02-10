@@ -1,0 +1,243 @@
+{
+  "model_name": "gigcredit_v1.0.0",
+  "version": "1.0.0",
+  "framework": "TensorFlow Lite",
+  "model_type": "regression",
+  
+  "input": {
+    "shape": [1, 30],
+    "dtype": "float32",
+    "features": [
+      {
+        "name": "avg_monthly_income",
+        "type": "float",
+        "description": "Average monthly income in last 6 months",
+        "range": [0, 100000],
+        "category": "income_stability"
+      },
+      {
+        "name": "income_stability",
+        "type": "float",
+        "description": "Standard deviation of monthly income",
+        "range": [0, 50000],
+        "category": "income_stability"
+      },
+      {
+        "name": "income_trend",
+        "type": "float",
+        "description": "Income growth trend (positive/negative)",
+        "range": [-1, 1],
+        "category": "income_stability"
+      },
+      {
+        "name": "income_variance",
+        "type": "float",
+        "description": "Coefficient of variation in income",
+        "range": [0, 2],
+        "category": "income_stability"
+      },
+      {
+        "name": "active_gig_platforms",
+        "type": "integer",
+        "description": "Number of active gig platforms",
+        "range": [1, 5],
+        "category": "income_stability"
+      },
+      {
+        "name": "earnings_consistency",
+        "type": "float",
+        "description": "Consistency score (0-1)",
+        "range": [0, 1],
+        "category": "income_stability"
+      },
+      {
+        "name": "avg_monthly_spending",
+        "type": "float",
+        "description": "Average monthly spending",
+        "range": [0, 100000],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "spending_volatility",
+        "type": "float",
+        "description": "Standard deviation of spending",
+        "range": [0, 50000],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "discretionary_spending_ratio",
+        "type": "float",
+        "description": "Ratio of discretionary to total spending",
+        "range": [0, 1],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "bill_payment_regularity",
+        "type": "float",
+        "description": "On-time bill payment rate",
+        "range": [0, 1],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "loan_emi_burden",
+        "type": "float",
+        "description": "EMI to income ratio",
+        "range": [0, 1],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "digital_payment_ratio",
+        "type": "float",
+        "description": "Digital to total payments",
+        "range": [0, 1],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "late_payment_count",
+        "type": "integer",
+        "description": "Number of late payments in 6 months",
+        "range": [0, 20],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "bounce_check_count",
+        "type": "integer",
+        "description": "Number of bounced checks/transactions",
+        "range": [0, 10],
+        "category": "spending_behavior"
+      },
+      {
+        "name": "avg_account_balance",
+        "type": "float",
+        "description": "Average account balance",
+        "range": [0, 100000],
+        "category": "financial_health"
+      },
+      {
+        "name": "min_balance_6m",
+        "type": "float",
+        "description": "Minimum balance in last 6 months",
+        "range": [0, 50000],
+        "category": "financial_health"
+      },
+      {
+        "name": "overdraft_frequency",
+        "type": "integer",
+        "description": "Number of overdrafts",
+        "range": [0, 20],
+        "category": "financial_health"
+      },
+      {
+        "name": "savings_rate",
+        "type": "float",
+        "description": "Savings to income ratio",
+        "range": [0, 1],
+        "category": "financial_health"
+      },
+      {
+        "name": "debt_to_income_ratio",
+        "type": "float",
+        "description": "Total debt to income ratio",
+        "range": [0, 5],
+        "category": "financial_health"
+      },
+      {
+        "name": "emergency_fund_ratio",
+        "type": "float",
+        "description": "Emergency fund to monthly expenses",
+        "range": [0, 10],
+        "category": "financial_health"
+      },
+      {
+        "name": "cash_flow_stability",
+        "type": "float",
+        "description": "Cash flow stability score (0-1)",
+        "range": [0, 1],
+        "category": "financial_health"
+      },
+      {
+        "name": "days_active_per_month",
+        "type": "integer",
+        "description": "Average days active per month",
+        "range": [0, 31],
+        "category": "gig_metrics"
+      },
+      {
+        "name": "avg_earnings_per_trip",
+        "type": "float",
+        "description": "Average earnings per trip/order",
+        "range": [0, 1000],
+        "category": "gig_metrics"
+      },
+      {
+        "name": "peak_hours_ratio",
+        "type": "float",
+        "description": "Ratio of earnings in peak hours",
+        "range": [0, 1],
+        "category": "gig_metrics"
+      },
+      {
+        "name": "weekend_earnings_ratio",
+        "type": "float",
+        "description": "Ratio of weekend to total earnings",
+        "range": [0, 1],
+        "category": "gig_metrics"
+      },
+      {
+        "name": "platform_tenure_months",
+        "type": "integer",
+        "description": "Months on the platform",
+        "range": [0, 120],
+        "category": "gig_metrics"
+      },
+      {
+        "name": "transaction_frequency",
+        "type": "integer",
+        "description": "Number of transactions per month",
+        "range": [0, 500],
+        "category": "behavioral_patterns"
+      },
+      {
+        "name": "merchant_diversity",
+        "type": "integer",
+        "description": "Number of unique merchants",
+        "range": [0, 100],
+        "category": "behavioral_patterns"
+      },
+      {
+        "name": "atm_withdrawal_frequency",
+        "type": "integer",
+        "description": "ATM withdrawals per month",
+        "range": [0, 30],
+        "category": "behavioral_patterns"
+      },
+      {
+        "name": "upi_transaction_ratio",
+        "type": "float",
+        "description": "UPI to total transactions",
+        "range": [0, 1],
+        "category": "behavioral_patterns"
+      }
+    ]
+  },
+
+  "output": {
+    "shape": [1, 1],
+    "dtype": "float32",
+    "name": "credit_score",
+    "range": [300, 900],
+    "description": "Predicted credit score"
+  },
+
+  "preprocessing": {
+    "normalization": "standard_scaler",
+    "missing_values": "median_imputation",
+    "outlier_handling": "winsorization"
+  },
+
+  "performance_requirements": {
+    "inference_time_ms": 100,
+    "model_size_mb": 5,
+    "accuracy_mae": 50
+  }
+}

@@ -1,0 +1,1 @@
+// Score detail controller

@@ -1,0 +1,257 @@
+openapi: 3.0.3
+info:
+  title: GigCredit API
+  description: Credit scoring API for gig workers
+  version: 1.0.0
+  contact:
+    name: GigCredit Team
+servers:
+  - url: https://api.gigcredit.com/v1
+    description: Production server
+  - url: http://localhost:3000/api/v1
+    description: Development server
+
+paths:
+  /auth/send-otp:
+    post:
+      summary: Send OTP to phone number
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: string
+                  example: "+919876543210"
+      responses:
+        '200':
+          description: OTP sent successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+
+  /auth/verify-otp:
+    post:
+      summary: Verify OTP and get auth token
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  type: string
+                otp:
+                  type: string
+      responses:
+        '200':
+          description: OTP verified, user authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  userId:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+
+  /score/save:
+    post:
+      summary: Save credit score
+      tags: [Scoring]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScoreData'
+      responses:
+        '200':
+          description: Score saved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  scoreId:
+                    type: string
+
+  /score/history/{userId}:
+    get:
+      summary: Get score history for user
+      tags: [Scoring]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Score history retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScoreData'
+
+  /lender/share-score:
+    post:
+      summary: Share score with lender (CRITICAL endpoint)
+      tags: [Lender]
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareScoreRequest'
+      responses:
+        '200':
+          description: Score shared with lender
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareScoreResponse'
+
+  /lender/offers/{userId}:
+    get:
+      summary: Get loan offers for user
+      tags: [Lender]
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Loan offers retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LoanOffer'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        phoneNumber:
+          type: string
+        name:
+          type: string
+        platform:
+          type: string
+          enum: [rapido, swiggy, uber, ola]
+        kycVerified:
+          type: boolean
+
+    ScoreData:
+      type: object
+      properties:
+        userId:
+          type: string
+        score:
+          type: number
+          format: float
+          minimum: 300
+          maximum: 900
+        grade:
+          type: string
+          enum: [A, B, C, D, E]
+        features:
+          type: object
+          additionalProperties:
+            type: number
+        createdAt:
+          type: string
+          format: date-time
+
+    ShareScoreRequest:
+      type: object
+      required:
+        - userId
+        - lenderId
+        - scoreData
+        - consent
+      properties:
+        userId:
+          type: string
+        lenderId:
+          type: string
+          enum: [bajaj, indifi]
+        scoreData:
+          type: object
+          properties:
+            score:
+              type: number
+            grade:
+              type: string
+            features:
+              type: object
+        consent:
+          type: boolean
+
+    ShareScoreResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        sharingId:
+          type: string
+        lenderApplicationId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+
+    LoanOffer:
+      type: object
+      properties:
+        lenderId:
+          type: string
+        lenderName:
+          type: string
+        amount:
+          type: number
+        interestRate:
+          type: number
+        tenure:
+          type: integer
+        emiAmount:
+          type: number

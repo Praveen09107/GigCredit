@@ -1,0 +1,1 @@
+// Consent history item widget

@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "input_shape": [1, 30],
+  "output_shape": [1, 1],
+  "quantization": "INT8",
+  "size_mb": 5.2
+}

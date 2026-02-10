@@ -1,0 +1,1 @@
+// Loan offer card widget

@@ -1,0 +1,1 @@
+// OCR result domain entity

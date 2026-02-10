@@ -1,0 +1,92 @@
+{
+  "feature_categories": {
+    "income_stability": {
+      "description": "Features measuring income consistency and reliability",
+      "weight": 0.25,
+      "features": [
+        "avg_monthly_income",
+        "income_stability",
+        "income_trend",
+        "income_variance",
+        "active_gig_platforms",
+        "earnings_consistency"
+      ]
+    },
+    "spending_behavior": {
+      "description": "Features measuring spending patterns and payment discipline",
+      "weight": 0.25,
+      "features": [
+        "avg_monthly_spending",
+        "spending_volatility",
+        "discretionary_spending_ratio",
+        "bill_payment_regularity",
+        "loan_emi_burden",
+        "digital_payment_ratio",
+        "late_payment_count",
+        "bounce_check_count"
+      ]
+    },
+    "financial_health": {
+      "description": "Features measuring overall financial wellness",
+      "weight": 0.25,
+      "features": [
+        "avg_account_balance",
+        "min_balance_6m",
+        "overdraft_frequency",
+        "savings_rate",
+        "debt_to_income_ratio",
+        "emergency_fund_ratio",
+        "cash_flow_stability"
+      ]
+    },
+    "gig_metrics": {
+      "description": "Gig-specific performance indicators",
+      "weight": 0.15,
+      "features": [
+        "days_active_per_month",
+        "avg_earnings_per_trip",
+        "peak_hours_ratio",
+        "weekend_earnings_ratio",
+        "platform_tenure_months"
+      ]
+    },
+    "behavioral_patterns": {
+      "description": "Transaction behavior and habits",
+      "weight": 0.10,
+      "features": [
+        "transaction_frequency",
+        "merchant_diversity",
+        "atm_withdrawal_frequency",
+        "upi_transaction_ratio"
+      ]
+    }
+  },
+
+  "score_grades": {
+    "A": {
+      "range": [750, 900],
+      "description": "Excellent credit",
+      "color": "#4CAF50"
+    },
+    "B": {
+      "range": [650, 749],
+      "description": "Good credit",
+      "color": "#8BC34A"
+    },
+    "C": {
+      "range": [550, 649],
+      "description": "Fair credit",
+      "color": "#FFC107"
+    },
+    "D": {
+      "range": [450, 549],
+      "description": "Poor credit",
+      "color": "#FF9800"
+    },
+    "E": {
+      "range": [300, 449],
+      "description": "Very poor credit",
+      "color": "#F44336"
+    }
+  }
+}

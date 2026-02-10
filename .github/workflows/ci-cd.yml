@@ -1,0 +1,129 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test-flutter:
+    name: Test Flutter App
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.10.0'
+          channel: 'stable'
+      
+      - name: Get dependencies
+        run: |
+          cd flutter_app
+          flutter pub get
+      
+      - name: Run tests
+        run: |
+          cd flutter_app
+          flutter test
+      
+      - name: Analyze code
+        run: |
+          cd flutter_app
+          flutter analyze
+
+  test-backend:
+    name: Test Backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          npm install
+      
+      - name: Run tests
+        run: |
+          cd backend
+          npm test
+      
+      - name: Lint code
+        run: |
+          cd backend
+          npm run lint
+
+  test-ml:
+    name: Test ML Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          cd ml
+          pip install -r requirements.txt
+      
+      - name: Run tests
+        run: |
+          cd ml
+          python -m pytest tests/
+
+  build-flutter:
+    name: Build Flutter APK
+    needs: [test-flutter]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.10.0'
+      
+      - name: Build APK
+        run: |
+          cd flutter_app
+          flutter build apk --release
+      
+      - name: Upload APK
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-release.apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
+
+  deploy-backend:
+    name: Deploy Backend to Cloud Run
+    needs: [test-backend]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v1
+        with:
+          service_account_key: ${{ secrets.GCP_SA_KEY }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+      
+      - name: Deploy to Cloud Run
+        run: |
+          cd backend
+          gcloud run deploy gigcredit-backend \
+            --source . \
+            --platform managed \
+            --region asia-south1 \
+            --allow-unauthenticated

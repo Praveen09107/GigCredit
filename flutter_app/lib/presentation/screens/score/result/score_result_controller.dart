@@ -1,0 +1,1 @@
+// Score result controller

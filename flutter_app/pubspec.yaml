@@ -1,0 +1,95 @@
+name: gigcredit
+description: Credit scoring for gig workers
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  get: ^4.6.6
+  get_it: ^7.6.4
+  
+  # Network
+  dio: ^5.3.3
+  pretty_dio_logger: ^1.3.1
+  
+  # Local Storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.2.2
+  
+  # ML & TFLite
+  tflite_flutter: ^0.10.4
+  image: ^4.1.3
+  
+  # PDF & Documents
+  pdf: ^3.10.7
+  file_picker: ^6.1.1
+  
+  # UI
+  lottie: ^2.7.0
+  shimmer: ^3.0.0
+  fl_chart: ^0.65.0
+  
+  # Localization
+  intl: ^0.18.1
+  
+  # Firebase
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.15.3
+  
+  # Utilities
+  path_provider: ^2.1.1
+  permission_handler: ^11.1.0
+  url_launcher: ^6.2.2
+  share_plus: ^7.2.1
+  
+  # Code Generation
+  json_annotation: ^4.8.1
+  freezed_annotation: ^2.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  
+  # Code Generation
+  build_runner: ^2.4.6
+  json_serializable: ^6.7.1
+  hive_generator: ^2.0.1
+  freezed: ^2.4.5
+  
+  # Testing
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/logo/
+    - assets/images/onboarding/
+    - assets/images/illustrations/
+    - assets/images/lenders/
+    - assets/icons/platforms/
+    - assets/icons/custom/
+    - assets/animations/
+    - assets/translations/
+    - assets/ml_models/
+  
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700

@@ -1,0 +1,1 @@
+PaddleOCR recognition model binary - placeholder

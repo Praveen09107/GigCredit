@@ -1,0 +1,1 @@
+// Parsed transaction model

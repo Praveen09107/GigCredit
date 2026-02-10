@@ -1,0 +1,1 @@
+// Lender domain entity
